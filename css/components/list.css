@@ -1,0 +1,23 @@
+/* Shared clickable list row (table rows, chat rows): one press and focus feel (no hover fill). */
+.cv-list-row {
+  cursor: pointer;
+  scale: none;
+  transition: background-color 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Beats table.css and button hover fills. */
+.cv-list-row:hover { background-color: transparent; }
+.cv-list-row { scroll-margin-top: var(--cv-header-h, 0px); }
+/* Press feedback only for a press on the row itself, not on a chip/button inside it (that flashed the row when opening a dropdown). */
+.cv-list-row:active:not(:has(button:active, a:active, label:active, input:active, [popover]:active)) { background-color: color-mix(in srgb, var(--accent) 85%, var(--foreground)); }
+/* Keyboard focus: solid fill, no outline or bar. */
+.cv-list-row:focus-visible { outline: none; background-color: var(--accent); }
+
+/* Shared list layout (table and chats): container, row, round leading icons, text column. Views only differ right of the icons. */
+.cv-rows { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: var(--radius-large); background: var(--card); overflow: hidden; }
+.cv-row { display: flex; align-items: center; gap: var(--space-3); width: 100%; block-size: 4.75rem; padding: var(--space-3) var(--space-4); border: 0; border-radius: 0; box-shadow: none; background: transparent; color: inherit; text-align: start; font: inherit; }
+.cv-row + .cv-row { border-top: 1px solid var(--border); }
+.cv-row-icon { flex: none; display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; padding: 0; border-radius: 50%; font-weight: var(--font-semibold); font-size: var(--text-4, 1.125rem); background: var(--secondary); color: var(--muted-foreground); }
+.cv-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.cv-row-line { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 0; }
+.cv-row-title { font-weight: var(--font-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 800px) { .cv-rows { border-inline: 0; border-radius: 0; margin-inline: calc(-1 * var(--space-4)); } .cv-row { block-size: auto; min-block-size: 4.75rem; } }

@@ -1,0 +1,138 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+cv-dropdown {
+  [popover] {
+    position: fixed;
+    inset: auto;
+    top: var(--cv-y, 0);
+    left: var(--cv-x, 0);
+    margin: 0;
+    /* Concentric: item radius (medium) + padding = container radius (large). */
+    padding: var(--space-2);
+    min-width: 12rem;
+    background-color: var(--card);
+    border: none;
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-medium);
+    transform-origin: top;
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out),
+      display 150ms allow-discrete,
+      overlay 150ms allow-discrete;
+
+    &:popover-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @starting-style {
+      &:popover-open {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.97);
+      }
+    }
+
+    &[data-size="form"] {
+      width: min(20rem, calc(100vw - 2rem));
+    }
+
+    hr {
+      margin: var(--space-2) calc(var(--space-2) * -1);
+    }
+  }
+
+  [role="menuitem"] {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: var(--space-2);
+    width: 100%;
+    min-height: 2.25rem;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-7);
+    font-weight: var(--font-normal);
+    text-align: start;
+    color: var(--foreground);
+    background: none;
+    border: none;
+    border-radius: var(--radius-medium);
+    box-shadow: none;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+
+    /* Beat the button icon-side padding tweak: all items share one inset. */
+    &:has(> svg:first-child), &:has(> svg:last-child) { padding-inline: var(--space-3); }
+
+    &:hover, &:focus {
+      background-color: var(--accent);
+      outline: none;
+    }
+
+    &[data-variant="danger"] {
+      color: var(--danger);
+
+      &:hover, &:focus {
+        background-color: color-mix(in srgb, var(--danger) 10%, transparent);
+      }
+    }
+  }
+}
+
+cv-dropdown [role="menuitem"][aria-current="true"] {
+  font-weight: var(--font-medium);
+}
+
+/* Open menu: its trigger stays highlighted. */
+cv-dropdown:has([popover]:popover-open) > [popovertarget] {
+  border-color: var(--ring);
+  background-color: var(--accent);
+}
+cv-dropdown:has([popover]:popover-open) > [popovertarget]:not(.cv-outline):not(.cv-ghost) {
+  background-color: var(--_hov);
+}
+/* Open menu on a coloured chip: keep its own colours (solid hover fill made the label unreadable), only deepen tint and border. */
+cv-dropdown:has([popover]:popover-open) > .cv-badge[data-variant]:not([data-variant="neutral"]) {
+  background-color: color-mix(in srgb, var(--_c) 26%, var(--background));
+  border-color: var(--_c);
+  color: var(--_c);
+}
+
+/* Touch (PWA and mobile Safari): menus become bottom sheets (thumb reach, big targets, safe-area). Browser tab and mouse keep the popover. */
+@media (pointer: coarse) {
+  cv-dropdown [popover] {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    min-width: 0;
+    max-height: 70dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--space-3) var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom));
+    border-radius: var(--radius-large) var(--radius-large) 0 0;
+    transform-origin: bottom;
+    transform: translateY(100%);
+    opacity: 1;
+
+    &:popover-open { transform: translateY(0); }
+
+    @starting-style {
+      &:popover-open { transform: translateY(100%); }
+    }
+
+    &[data-size="form"] { width: 100%; }
+
+    &::backdrop {
+      background-color: color-mix(in srgb, #000 40%, transparent);
+    }
+  }
+
+  cv-dropdown [role="menuitem"] {
+    min-height: 3rem;
+    font-size: var(--text-6, 1rem);
+    padding-block: var(--space-3);
+  }
+}

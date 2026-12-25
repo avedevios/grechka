@@ -1,0 +1,13 @@
+{
+  "name": "grechka",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reusable vanilla CSS + ES module UI kit (based on teff/oat)",
+  "files": [
+    "css/",
+    "js/",
+    "kit.html",
+    "THIRD_PARTY.md"
+  ],
+  "license": "MIT"
+}

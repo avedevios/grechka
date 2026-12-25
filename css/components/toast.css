@@ -1,0 +1,132 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+.cv-toast-container {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  overflow: visible;
+
+  &::backdrop {
+    display: none;
+  }
+
+  &[data-placement="top-left"] {
+    inset: var(--space-4) auto auto var(--space-4);
+  }
+
+  &[data-placement="top-center"] {
+    inset: var(--space-4) auto auto 50%;
+    transform: translateX(-50%);
+  }
+
+  &[data-placement="top-right"] {
+    inset: var(--space-4) var(--space-4) auto auto;
+  }
+
+  &[data-placement="bottom-left"] {
+    inset: auto auto var(--space-4) var(--space-4);
+    flex-direction: column-reverse;
+  }
+
+  &[data-placement="bottom-center"] {
+    inset: auto auto var(--space-4) 50%;
+    transform: translateX(-50%);
+    flex-direction: column-reverse;
+  }
+
+  &[data-placement="bottom-right"] {
+    inset: auto var(--space-4) var(--space-4) auto;
+    flex-direction: column-reverse;
+  }
+}
+
+.cv-toast {
+  --transition: 300ms;
+  --transition-in: calc(var(--transition) - 50ms);
+
+  padding: var(--space-4) var(--space-5);
+  max-width: min(28rem, calc(100vw - var(--space-8)));
+  min-width: min(20rem, calc(100vw - var(--space-8)));
+  pointer-events: auto;
+  background-color: var(--card);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-large);
+  transition: opacity var(--transition-in), transform var(--transition-in), filter var(--transition-in), margin var(--transition-in);
+  line-height: var(--leading-normal);
+  font-size: var(--text-7);
+
+  .cv-toast-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--font-semibold);
+    margin: 0 0 var(--space-1) 0;
+
+    /* Variant colour as a leading dot instead of an edge stripe. */
+    &::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      flex-shrink: 0;
+      border-radius: var(--radius-full);
+      background-color: currentColor;
+    }
+  }
+  .cv-toast-message {
+    color: var(--muted-foreground);
+  }
+
+  &[data-variant="success"] .cv-toast-title {
+    color: var(--success);
+  }
+
+  &[data-variant="danger"] .cv-toast-title {
+    color: var(--danger);
+  }
+
+  &[data-variant="warning"] .cv-toast-title {
+    color: var(--warning);
+  }
+
+  & > [data-close] {
+    margin-inline-start: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    min-height: 0;
+    color: inherit;
+    font-size: var(--text-4);
+    line-height: 1;
+    box-shadow: none;
+    cursor: pointer;
+    opacity: 0.5;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  margin: var(--space-2) 0;
+
+  &[data-entering] {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    filter: blur(4px);
+  }
+
+  &[data-exiting] {
+    opacity: 0;
+    margin: 0;
+    padding-block: 0;
+    max-height: 0;
+    overflow: hidden;
+    transform: translateY(-0.75rem);
+    filter: blur(4px);
+    transition: opacity var(--transition), margin var(--transition), padding var(--transition), max-height var(--transition), transform var(--transition), filter var(--transition);
+  }
+}

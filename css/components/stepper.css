@@ -1,0 +1,13 @@
+/* Integer stepper: − [input] + (card Hours). Own component, cv-*. */
+.cv-stepper { display: flex; align-items: stretch; gap: var(--space-1); }
+.cv-stepper input { flex: 1 1 auto; min-width: 0; width: 100%; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+.cv-stepper input::-webkit-outer-spin-button, .cv-stepper input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+.cv-stepper button { flex: none; font-size: var(--text-4); line-height: 1; }
+.cv-stepper input, .cv-stepper button { min-height: 2.5rem; }
+/* Card Hours: one segmented box (− | value h | +), same border/radius/height as the neighbouring pickers. */
+.cv-fields .cv-stepper { box-sizing: border-box; align-items: stretch; gap: 0; min-height: var(--chip-h); border: 1px solid var(--input); border-radius: var(--radius-medium); background: var(--background); overflow: hidden; }
+.cv-fields .cv-stepper button { flex: none; width: var(--chip-h); min-height: 0; height: auto; padding: 0; border: 0; border-radius: 0; }
+.cv-fields .cv-stepper button:first-child { border-inline-end: 1px solid var(--input); }
+.cv-fields .cv-stepper button:last-child { border-inline-start: 1px solid var(--input); }
+.cv-fields .cv-stepper-value { flex: 1 1 auto; align-self: center; text-align: right; user-select: none; }
+.cv-fields .cv-stepper-unit { align-self: center; flex: none; padding-inline: var(--space-1) var(--space-3); color: var(--muted-foreground); }

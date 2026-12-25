@@ -1,0 +1,8 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+.cv-card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-small);
+  padding: var(--space-6);
+}

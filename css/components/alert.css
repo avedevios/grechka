@@ -1,0 +1,23 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+[role="alert"] {
+  --_c: var(--foreground);
+  position: relative;
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  font-size: var(--text-7);
+
+  &[data-variant] {
+    color: var(--_c);
+    background-color: var(--_bg);
+    border-color: color-mix(in srgb, var(--_c) 25%, var(--background));
+    & a { color: var(--_c); }
+  }
+  &[data-variant="success"] { --_c: var(--success); --_bg: var(--success-subtle); }
+  &[data-variant="warning"] { --_c: var(--warning); --_bg: var(--warning-subtle); }
+  &[data-variant="danger"] { --_c: var(--danger); --_bg: var(--danger-subtle); }
+  &[data-variant="info"] { --_c: var(--info); --_bg: var(--info-subtle); }
+}

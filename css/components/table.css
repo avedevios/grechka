@@ -1,0 +1,60 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+/* Wrap in .cv-scroll for horizontal scroll. */
+/* Container to get horizontal scroll on small screens. */
+.cv-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--text-7);
+}
+
+caption {
+  padding-block-end: var(--space-3);
+  text-align: start;
+  font-weight: var(--font-medium);
+}
+
+thead {
+  border-bottom: 1px solid var(--border);
+}
+
+th, td {
+  overflow-wrap: break-word;
+}
+
+th {
+  padding: var(--space-3) var(--space-2);
+  text-align: start;
+  font-weight: var(--font-medium);
+  color: var(--muted-foreground);
+}
+
+td {
+  padding: var(--space-3) var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background-color var(--transition-fast);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: rgb(from var(--muted) r g b / 0.5);
+  }
+}
+
+tfoot {
+  border-top: 1px solid var(--border);
+
+  & :is(th, td) {
+    font-weight: var(--font-medium);
+  }
+}

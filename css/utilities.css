@@ -1,0 +1,107 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+/* Only utilities the app needs; extend when a view migration (p4) needs one. Scoped (0,2,0) so they beat bare-tag rules.
+   Bootstrap names collide (gap-3, mb-4 …) and Bootstrap utilities are !important → always cv- prefix. */
+.cv-flex { display: flex; }
+.cv-inline-flex { display: inline-flex; }
+.cv-col { flex-direction: column; }
+.cv-wrap { flex-wrap: wrap; }
+.cv-nowrap { flex-wrap: nowrap; }
+.cv-grow { flex-grow: 1; }
+.cv-shrink-0 { flex-shrink: 0; }
+.cv-items-center { align-items: center; }
+.cv-items-start { align-items: flex-start; }
+.cv-items-end { align-items: flex-end; }
+.cv-self-start { align-self: flex-start; }
+.cv-self-end { align-self: flex-end; }
+.cv-between { justify-content: space-between; }
+.cv-center { justify-content: center; }
+.cv-end { justify-content: flex-end; }
+.cv-justify-start { justify-content: flex-start; }
+.cv-hidden { display: none; }
+.cv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cv-min, 18rem)), 1fr)); gap: var(--space-4); }
+.cv-hstack { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.cv-vstack { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.cv-gap-1 { gap: var(--space-1); }
+.cv-gap-2 { gap: var(--space-2); }
+.cv-gap-3 { gap: var(--space-3); }
+.cv-gap-4 { gap: var(--space-4); }
+.cv-gap-6 { gap: var(--space-6); }
+.cv-m-0 { margin: 0; }
+.cv-m-auto { margin: auto; }
+.cv-ms-auto { margin-inline-start: auto; }
+.cv-me-auto { margin-inline-end: auto; }
+.cv-mt-1 { margin-block-start: var(--space-1); }
+.cv-mt-2 { margin-block-start: var(--space-2); }
+.cv-mt-4 { margin-block-start: var(--space-4); }
+.cv-mb-0 { margin-block-end: 0; }
+.cv-mb-1 { margin-block-end: var(--space-1); }
+.cv-mb-2 { margin-block-end: var(--space-2); }
+.cv-mb-4 { margin-block-end: var(--space-4); }
+.cv-ms-1 { margin-inline-start: var(--space-1); }
+.cv-me-2 { margin-inline-end: var(--space-2); }
+.cv-p-0 { padding: 0; }
+.cv-p-2 { padding: var(--space-2); }
+.cv-p-3 { padding: var(--space-3); }
+.cv-p-4 { padding: var(--space-4); }
+.cv-px-2 { padding-inline: var(--space-2); }
+.cv-px-4 { padding-inline: var(--space-4); }
+.cv-py-2 { padding-block: var(--space-2); }
+.cv-py-3 { padding-block: var(--space-3); }
+.cv-py-6 { padding-block: var(--space-6); }
+.cv-py-4 { padding-block: var(--space-4); }
+.cv-pb-4 { padding-block-end: var(--space-4); }
+
+.cv-w-100 { width: 100%; }
+.cv-w-75 { width: 75%; }
+.cv-h-100 { height: 100%; }
+.cv-min-w-0 { min-width: 0; }
+.cv-overflow-auto { overflow: auto; }
+.cv-overflow-hidden { overflow: hidden; }
+.cv-fixed { position: fixed; }
+.cv-static { position: static; }
+.cv-sticky { position: sticky; top: 0; z-index: 10; }
+.cv-no-pointer { pointer-events: none; }
+
+.cv-text-start { text-align: start; }
+.cv-text-center { text-align: center; }
+.cv-text-end { text-align: end; }
+.cv-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cv-nowrap-text { white-space: nowrap; }
+.cv-break { overflow-wrap: anywhere; word-break: break-word; }
+.cv-upper { text-transform: uppercase; letter-spacing: 0.04em; }
+.cv-mono { font-family: var(--font-mono); }
+.cv-tabular { font-variant-numeric: tabular-nums; }
+.cv-text-sm { font-size: var(--text-7); }
+.cv-text-xs { font-size: var(--text-8); }
+.cv-text-lg { font-size: var(--text-5); }
+.cv-text-xl { font-size: var(--text-2); }
+.cv-medium { font-weight: var(--font-medium); }
+.cv-semibold { font-weight: var(--font-semibold); }
+.cv-muted { color: var(--muted-foreground); }
+.cv-strong { color: var(--foreground); }
+.cv-danger { color: var(--danger); }
+.cv-success { color: var(--success); }
+.cv-warning { color: var(--warning); }
+.cv-info { color: var(--info); }
+
+.cv-bg { background-color: var(--background); }
+.cv-bg-faint { background-color: var(--faint); }
+.cv-bg-secondary { background-color: var(--secondary); }
+.cv-border { border: 1px solid var(--border); }
+.cv-border-b { border-bottom: 1px solid var(--border); }
+.cv-border-0 { border: 0; }
+.cv-rounded { border-radius: var(--radius-medium); }
+.cv-rounded-lg { border-radius: var(--radius-large); }
+.cv-rounded-full { border-radius: var(--radius-full); }
+.cv-shadow { box-shadow: var(--shadow-small); }
+.cv-shadow-lg { box-shadow: var(--shadow-medium); }
+.cv-divider { width: 1px; align-self: stretch; background-color: var(--border); }
+
+@media (max-width: 575.98px) { .cv-hide-sm { display: none; } }
+
+.cv-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.cv-min-0 { min-width: 0; }

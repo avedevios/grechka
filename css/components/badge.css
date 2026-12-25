@@ -1,0 +1,49 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+/* Chips. Default = solid ink (active/selected). data-variant = quiet chip: subtle bg + role colour + subtle border. */
+.cv-badge {
+  --_c: var(--foreground);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: calc(var(--space-1) / 2) var(--space-3);
+  font-size: var(--text-8);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+
+  &[data-variant="neutral"] {
+    background-color: var(--secondary);
+    color: var(--foreground);
+    border-color: var(--border);
+  }
+
+  &:is([data-variant="success"], [data-variant="warning"], [data-variant="danger"], [data-variant="info"]) {
+    background-color: var(--_bg);
+    color: var(--_c);
+    border-color: color-mix(in srgb, var(--_c) 25%, var(--background));
+  }
+  &[data-variant="success"] { --_c: var(--success); --_bg: var(--success-subtle); }
+  &[data-variant="warning"] { --_c: var(--warning); --_bg: var(--warning-subtle); }
+  &[data-variant="danger"] { --_c: var(--danger); --_bg: var(--danger-subtle); }
+  &[data-variant="info"] { --_c: var(--info); --_bg: var(--info-subtle); }
+  &[data-variant="violet"] { --_c: var(--violet); --_bg: var(--violet-subtle); }
+  &[data-variant="slate"] { --_c: var(--slate); --_bg: var(--slate-subtle); }
+
+  /* Neutral chip that only tints its text (assignee colour). */
+  &[data-tone="success"] { color: var(--success); }
+  &[data-tone="warning"] { color: var(--warning); }
+  &[data-tone="danger"] { color: var(--danger); }
+  &[data-tone="info"] { color: var(--info); }
+
+  /* Dropdown trigger chip. */
+  &:is(button) {
+    min-height: 0;
+    box-shadow: none;
+    cursor: pointer;
+    &:hover { filter: brightness(0.96); }
+  }
+}
+

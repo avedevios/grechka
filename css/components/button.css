@@ -1,0 +1,185 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+/* Round pill buttons; variants: data-variant=secondary|danger, classes cv-outline cv-ghost cv-small cv-large cv-icon. :where keeps specificity low. */
+:where(button, [type=submit], [type=reset], [type=button], a.cv-button) {
+  /* Hover mixes toward the page background — lightens dark fills in light
+     mode, darkens light fills in dark mode, for ink and accents alike. */
+  --_hov: color-mix(in srgb, var(--primary), var(--background) 16%);
+  --_px: var(--space-5);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  max-width: 100%;
+  padding: var(--space-2) var(--_px);
+  font-size: var(--text-7);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  white-space: nowrap;
+  text-decoration: none;
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-button);
+  border: 1px solid transparent;
+  box-shadow:
+    var(--shadow-small),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0));
+  transition-property: background-color, border-color, box-shadow, scale;
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* :where keeps state rules at base specificity so components (tabs, menuitem) can override. */
+  &:where(:not(:disabled)) {
+    cursor: pointer;
+  }
+
+  &:where(:hover:not(:disabled)) {
+    background-color: var(--_hov);
+  }
+
+  &:where(:active:not(:disabled)) {
+    scale: 0.96;
+  }
+
+  /* Icons: size to the type, never squish. */
+  & svg {
+    display: block;
+    width: 1.2em;
+    height: 1.2em;
+    flex-shrink: 0;
+  }
+
+  /* Optical alignment: icon-side padding = text-side − 2px. */
+  &:has(> svg:first-child):not(.cv-icon) {
+    padding-inline-start: calc(var(--_px) - 2px);
+  }
+  &:has(> svg:last-child):not(.cv-icon) {
+    padding-inline-end: calc(var(--_px) - 2px);
+  }
+
+  /* Long labels: <span class="truncate"> inside the button ellipsizes. */
+  & > .cv-truncate {
+    min-width: 0;
+  }
+
+  &[data-variant="secondary"] {
+    --_hov: color-mix(in srgb, var(--secondary), var(--secondary-foreground) 7%);
+    background-color: var(--secondary);
+    color: var(--secondary-foreground);
+    box-shadow: none;
+  }
+
+  /* Role colours: solid by default, tinted text/border on outline/ghost, filled when pressed. */
+  &[data-variant="danger"] { --_c: var(--danger); --_fg: var(--danger-foreground); }
+  &[data-variant="success"] { --_c: var(--success); --_fg: var(--success-foreground); }
+  &[data-variant="warning"] { --_c: var(--warning); --_fg: var(--warning-foreground); }
+  &[data-variant="info"] { --_c: var(--info); --_fg: var(--info-foreground); }
+  &[data-variant="violet"] { --_c: var(--violet); --_fg: var(--violet-foreground); }
+  &[data-variant="slate"] { --_c: var(--slate); --_fg: var(--slate-foreground); }
+  &:is([data-variant="danger"], [data-variant="success"], [data-variant="warning"], [data-variant="info"], [data-variant="violet"], [data-variant="slate"]) {
+    --_hov: color-mix(in srgb, var(--_c), var(--background) 16%);
+    background-color: var(--_c);
+    color: var(--_fg);
+  }
+
+  &:is(.cv-outline, .cv-ghost) {
+    --_hov: var(--accent);
+    background-color: transparent;
+    color: var(--foreground);
+    box-shadow: none;
+
+    &:is([data-variant="danger"], [data-variant="success"], [data-variant="warning"], [data-variant="info"], [data-variant="violet"], [data-variant="slate"]) {
+      --_hov: color-mix(in srgb, var(--_c), transparent 90%);
+      color: var(--_c);
+    }
+
+    &[data-variant="secondary"] {
+      --_hov: color-mix(in srgb, var(--secondary), transparent 80%);
+      color: var(--secondary-foreground);
+    }
+
+    /* Toggle buttons (filter chips): aria-pressed fills with the role colour, ink by default. */
+    &[aria-pressed="true"] {
+      --_hov: color-mix(in srgb, var(--_c, var(--primary)), var(--background) 16%);
+      background-color: var(--_c, var(--primary));
+      color: var(--_fg, var(--primary-foreground));
+      border-color: transparent;
+    }
+  }
+
+  &.cv-outline {
+    border-color: var(--input);
+
+    &:is([data-variant="danger"], [data-variant="success"], [data-variant="warning"], [data-variant="info"], [data-variant="violet"], [data-variant="slate"]) {
+      border-color: var(--_c);
+    }
+
+    &[data-variant="secondary"] {
+      border-color: var(--secondary);
+    }
+
+    &[aria-pressed="true"] {
+      border-color: transparent;
+    }
+  }
+
+  &.cv-ghost {
+    /* Same as .cv-outline but no border. */
+    border-color: transparent;
+  }
+
+  &.cv-small {
+    --_px: var(--space-4);
+    min-height: 2rem;
+    padding-block: var(--space-1);
+    font-size: var(--text-8);
+  }
+
+  &.cv-large {
+    --_px: var(--space-6);
+    min-height: 3rem;
+    padding-block: 0;
+    font-size: var(--text-regular);
+  }
+
+  &.cv-icon {
+    width: 2.5rem;
+    padding: 0;
+
+    &.cv-small {
+      width: 2rem;
+    }
+
+    &.cv-large {
+      width: 3rem;
+    }
+  }
+}
+
+menu.cv-buttons {
+  list-style-type: none;
+  padding-inline-start: 0;
+  display: inline-flex;
+
+  /* In menu.cv-buttons, <li> children are expected to have just one child, which is a button/or a.button */
+  & > li {
+    &:first-child > * {
+      border-start-start-radius: var(--radius-button);
+      border-end-start-radius: var(--radius-button);
+    }
+
+    &:last-child > * {
+      border-start-end-radius: var(--radius-button);
+      border-end-end-radius: var(--radius-button);
+    }
+
+    & > * {
+      border-radius: 0;
+    }
+
+    &:not(:last-child) > * {
+      border-inline-end: 1px solid rgb(from var(--secondary-foreground) r g b / 0.15);
+    }
+  }
+}

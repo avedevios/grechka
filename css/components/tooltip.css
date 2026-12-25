@@ -1,0 +1,28 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+/* Pill tooltip, no arrow. One shared top-layer popover (#cvTooltip) positioned by js/ui/kit/tooltip.js via --cv-x/--cv-y,
+   so no overflow container can clip it. Triggers carry [data-tooltip] (+ optional data-tooltip-placement). */
+#cvTooltip {
+  position: fixed;
+  inset: 0 auto auto 0;
+  margin: 0;
+  border: 0;
+  translate: var(--cv-x, 0) var(--cv-y, 0);
+  pointer-events: none;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-8);
+  font-weight: var(--font-medium);
+  line-height: var(--leading-normal);
+  white-space: nowrap;
+  background: var(--foreground);
+  color: var(--background);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-medium);
+  overflow: visible;
+  opacity: 0;
+  transition: opacity var(--transition-fast), display var(--transition-fast) allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+    @starting-style { opacity: 0; }
+  }
+}

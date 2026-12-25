@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claverly UI kit</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/card.css">
+  <link rel="stylesheet" href="css/components/table.css">
+  <link rel="stylesheet" href="css/components/form.css">
+  <link rel="stylesheet" href="css/components/choice.css">
+  <link rel="stylesheet" href="css/components/alert.css">
+  <link rel="stylesheet" href="css/components/dialog.css">
+  <link rel="stylesheet" href="css/components/dropdown.css">
+  <link rel="stylesheet" href="css/components/toast.css">
+  <link rel="stylesheet" href="css/components/tooltip.css">
+  <link rel="stylesheet" href="css/components/tabs.css">
+  <link rel="stylesheet" href="css/components/accordion.css">
+  <link rel="stylesheet" href="css/components/segmented.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/card.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+  <header class="cv-header">
+    <div class="cv-flex cv-items-center cv-gap-3 cv-shrink-0">
+      <h1 class="cv-text-xl cv-semibold cv-m-0">Claverly</h1>
+      <span class="cv-badge" data-variant="neutral">you@example.com</span>
+    </div>
+    <div class="cv-flex cv-items-center cv-gap-2 cv-grow cv-min-w-0 cv-overflow-auto" role="group" aria-label="Filter by status">
+      <button type="button" class="filter-chip cv-outline cv-large" aria-pressed="true">All requests <span class="cv-badge cv-mono" data-variant="neutral">24</span></button>
+      <button type="button" class="filter-chip cv-outline cv-large" data-variant="success" aria-pressed="false">Fixed <span class="cv-badge cv-mono" data-variant="neutral">8</span></button>
+      <button type="button" class="filter-chip cv-outline cv-large" data-variant="warning" aria-pressed="false">To Do <span class="cv-badge cv-mono" data-variant="neutral">11</span></button>
+      <button type="button" class="filter-chip cv-outline cv-large" data-variant="info" aria-pressed="false">Backlog <span class="cv-badge cv-mono" data-variant="neutral">4</span></button>
+      <button type="button" class="filter-chip cv-outline cv-large" data-variant="secondary" aria-pressed="false">Deprecated <span class="cv-badge cv-mono" data-variant="neutral">1</span></button>
+    </div>
+    <div class="cv-flex cv-items-center cv-gap-3 cv-shrink-0">
+      <div class="cv-segmented" data-size="large" role="group" aria-label="View mode"><input type="radio" name="kitView" id="kitTableView" checked><label for="kitTableView">Table</label><input type="radio" name="kitView" id="kitKanbanView"><label for="kitKanbanView">Kanban</label><input type="radio" name="kitView" id="kitChatsView"><label for="kitChatsView">Chats</label></div>
+      <span class="cv-divider cv-hide-sm"></span>
+      <button type="button" class="cv-outline cv-large" id="kitThemeBtn">Theme</button>
+      <button type="button" class="cv-outline cv-large" data-variant="danger">Sign out</button>
+      <button type="button" class="cv-large">New</button>
+    </div>
+  </header>
+
+  <main class="cv-main cv-vstack cv-gap-6">
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Chips: status / ball</h2>
+      <div class="cv-hstack">
+        <span class="cv-badge" data-variant="success">Fixed</span><span class="cv-badge" data-variant="warning">To Do</span><span class="cv-badge" data-variant="info">Backlog</span><span class="cv-badge" data-variant="neutral">Deprecated</span><span class="cv-badge" data-variant="danger">Danger</span>
+        <span class="cv-badge" data-variant="neutral">you@example.com</span><span class="cv-badge" data-variant="neutral" data-tone="success">teammate@example.com</span>
+        <span class="cv-badge">Selected</span>
+      </div>
+      <div class="cv-hstack cv-mt-2">
+        <cv-dropdown><button type="button" class="cv-badge" data-variant="success" popovertarget="kitDdStatus">Fixed</button><menu popover id="kitDdStatus"><button type="button" role="menuitem" aria-current="true"><span class="cv-grow">Fixed</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><button type="button" role="menuitem"><span class="cv-grow">To Do</span></button><button type="button" role="menuitem"><span class="cv-grow">Backlog</span></button><button type="button" role="menuitem"><span class="cv-grow">Deprecated</span></button></menu></cv-dropdown>
+        <cv-dropdown><button type="button" class="cv-badge" data-variant="neutral" data-tone="info" popovertarget="kitDdBall">you@example.com</button><menu popover id="kitDdBall"><button type="button" role="menuitem"><span class="cv-grow">— Ball —</span></button><button type="button" role="menuitem" aria-current="true"><span class="cv-grow">you@example.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button><button type="button" role="menuitem"><span class="cv-grow">teammate@example.com</span></button></menu></cv-dropdown>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Priority: one filled, two outline</h2>
+      <div class="cv-hstack"><div class="cv-segmented prio-switcher" role="group" aria-label="Priority: Must / Should / Could"><input type="radio" class="prio-check" name="kitPrio1" id="kitPrio1M" checked><label for="kitPrio1M" data-variant="danger" data-tooltip="Must" data-tooltip-placement="bottom">M</label><input type="radio" class="prio-check" name="kitPrio1" id="kitPrio1S"><label for="kitPrio1S" data-variant="warning" data-tooltip="Should" data-tooltip-placement="bottom">S</label><input type="radio" class="prio-check" name="kitPrio1" id="kitPrio1C"><label for="kitPrio1C" data-variant="success" data-tooltip="Could" data-tooltip-placement="bottom">C</label></div><div class="cv-segmented prio-switcher" role="group" aria-label="Priority: Must / Should / Could"><input type="radio" class="prio-check" name="kitPrio2" id="kitPrio2M"><label for="kitPrio2M" data-variant="danger" data-tooltip="Must" data-tooltip-placement="bottom">M</label><input type="radio" class="prio-check" name="kitPrio2" id="kitPrio2S"><label for="kitPrio2S" data-variant="warning" data-tooltip="Should" data-tooltip-placement="bottom">S</label><input type="radio" class="prio-check" name="kitPrio2" id="kitPrio2C"><label for="kitPrio2C" data-variant="success" data-tooltip="Could" data-tooltip-placement="bottom">C</label></div></div>
+    </section>
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Buttons</h2>
+      <div class="cv-hstack">
+        <button type="button">Primary</button>
+        <button type="button" data-variant="secondary">Secondary</button>
+        <button type="button" data-variant="danger">Danger</button>
+        <button type="button" class="cv-outline">Outline</button>
+        <button type="button" class="cv-ghost">Ghost</button>
+        <button type="button" class="cv-small">Small</button>
+        <button type="button" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Table</h2>
+      <div class="cv-card cv-p-0 cv-overflow-hidden">
+        <div class="cv-scroll">
+          <table>
+            <thead><tr><th class="sortable cv-upper" scope="col">Status</th><th class="sortable cv-upper" scope="col">Where ball</th><th class="sortable cv-upper" scope="col">Priority</th><th class="sortable cv-upper" scope="col">Name</th><th scope="col"></th></tr></thead>
+            <tbody>
+              <tr><td><span class="cv-badge" data-variant="success">Fixed</span></td><td><span class="cv-badge" data-variant="neutral">you@example.com</span></td><td><div class="cv-segmented prio-switcher" role="group" aria-label="Priority: Must / Should / Could"><input type="radio" class="prio-check" name="kitRowPrio" id="kitRowPrioM" checked><label for="kitRowPrioM" data-variant="danger" data-tooltip="Must" data-tooltip-placement="bottom">M</label><input type="radio" class="prio-check" name="kitRowPrio" id="kitRowPrioS"><label for="kitRowPrioS" data-variant="warning" data-tooltip="Should" data-tooltip-placement="bottom">S</label><input type="radio" class="prio-check" name="kitRowPrio" id="kitRowPrioC"><label for="kitRowPrioC" data-variant="success" data-tooltip="Could" data-tooltip-placement="bottom">C</label></div></td><td class="cv-break">Desk monitor</td><td class="cv-text-end"><button type="button" class="cv-ghost cv-icon" data-variant="danger" aria-label="Delete item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button></td></tr>
+              <tr><td><span class="cv-badge" data-variant="warning">To Do</span></td><td><span class="cv-badge" data-variant="neutral">— Ball —</span></td><td><div class="cv-segmented prio-switcher" role="group" aria-label="Priority: Must / Should / Could"><input type="radio" class="prio-check" name="kitRowPrio2" id="kitRowPrio2M"><label for="kitRowPrio2M" data-variant="danger" data-tooltip="Must" data-tooltip-placement="bottom">M</label><input type="radio" class="prio-check" name="kitRowPrio2" id="kitRowPrio2S"><label for="kitRowPrio2S" data-variant="warning" data-tooltip="Should" data-tooltip-placement="bottom">S</label><input type="radio" class="prio-check" name="kitRowPrio2" id="kitRowPrio2C"><label for="kitRowPrio2C" data-variant="success" data-tooltip="Could" data-tooltip-placement="bottom">C</label></div></td><td class="cv-break">Lobby chair</td><td class="cv-text-end"><button type="button" class="cv-ghost cv-icon" data-variant="danger" aria-label="Delete item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Kanban card and empty column</h2>
+      <div class="cv-grid">
+        <div class="cv-flex cv-col cv-gap-3">
+          <div class="cv-flex cv-items-center cv-between cv-gap-3"><span class="cv-badge" data-variant="success">Fixed</span><span class="cv-badge cv-mono" data-variant="neutral">1</span></div>
+          <div class="cv-flex cv-col cv-gap-3">
+            <article class="cv-card cv-flex cv-col cv-gap-3 cv-p-3">
+              <div class="cv-flex cv-end cv-items-center"><span class="cv-badge" data-variant="neutral">you@example.com</span></div>
+              <div class="cv-medium cv-break">Desk monitor</div>
+              <div class="cv-flex cv-between cv-items-center cv-gap-1 cv-wrap"><div class="cv-segmented prio-switcher" role="group" aria-label="Priority: Must / Should / Could"><input type="radio" class="prio-check" name="kitCardPrio" id="kitCardPrioM" checked><label for="kitCardPrioM" data-variant="danger" data-tooltip="Must" data-tooltip-placement="bottom">M</label><input type="radio" class="prio-check" name="kitCardPrio" id="kitCardPrioS"><label for="kitCardPrioS" data-variant="warning" data-tooltip="Should" data-tooltip-placement="bottom">S</label><input type="radio" class="prio-check" name="kitCardPrio" id="kitCardPrioC"><label for="kitCardPrioC" data-variant="success" data-tooltip="Could" data-tooltip-placement="bottom">C</label></div><span class="cv-badge" data-variant="success">Fixed</span></div>
+            </article>
+          </div>
+        </div>
+        <div class="cv-flex cv-col cv-gap-3">
+          <div class="cv-flex cv-items-center cv-between cv-gap-3"><span class="cv-badge" data-variant="info">Backlog</span><span class="cv-badge cv-mono" data-variant="neutral">0</span></div>
+          <div class="cv-text-center cv-muted cv-border cv-rounded cv-py-4 cv-px-2"><div>No Backlog items</div><div class="cv-mt-1">Drop a card here to change its status</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Chats</h2>
+      <div class="cv-card cv-p-2 cv-flex cv-col cv-gap-1">
+        <button type="button" class="cv-ghost cv-rounded cv-w-100 cv-justify-start cv-items-start cv-gap-3">
+          <span class="cv-badge cv-rounded-full" data-variant="neutral">D</span>
+          <span class="cv-flex cv-col cv-grow cv-min-w-0 cv-text-start">
+            <span class="cv-flex cv-between cv-gap-3"><span class="cv-semibold cv-truncate">Desk monitor</span><span class="cv-nowrap-text cv-muted">Aug 2, 10:51 AM</span></span>
+            <span class="cv-truncate cv-muted">Shipped, tracking number sent</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Issue card</h2>
+      <div class="cv-card cv-flex cv-col cv-gap-3">
+        <div data-field class="cv-mb-0"><label class="cv-upper cv-semibold cv-muted" for="kitIssueName">Name</label><input id="kitIssueName" maxlength="200" value="Desk monitor"></div>
+        <div class="cv-grid">
+          <div><div class="cv-upper cv-semibold cv-muted cv-text-sm cv-mb-1">Status</div><span class="cv-badge" data-variant="success">Fixed</span></div>
+          <div><div class="cv-upper cv-semibold cv-muted cv-text-sm cv-mb-1">Where ball</div><span class="cv-badge" data-variant="neutral">you@example.com</span></div>
+          <div><div class="cv-upper cv-semibold cv-muted cv-text-sm cv-mb-1">Priority</div><div class="cv-segmented prio-switcher" role="group" aria-label="Priority: Must / Should / Could"><input type="radio" class="prio-check" name="kitIssuePrio" id="kitIssuePrioM" checked><label for="kitIssuePrioM" data-variant="danger" data-tooltip="Must" data-tooltip-placement="bottom">M</label><input type="radio" class="prio-check" name="kitIssuePrio" id="kitIssuePrioS"><label for="kitIssuePrioS" data-variant="warning" data-tooltip="Should" data-tooltip-placement="bottom">S</label><input type="radio" class="prio-check" name="kitIssuePrio" id="kitIssuePrioC"><label for="kitIssuePrioC" data-variant="success" data-tooltip="Could" data-tooltip-placement="bottom">C</label></div></div>
+        </div>
+        <div data-field class="cv-mb-0"><label class="cv-upper cv-semibold cv-muted" for="kitIssueBody">Issue</label><textarea id="kitIssueBody" rows="4">Replacement monitor for the design desk</textarea></div>
+        <button type="button" class="cv-outline cv-large cv-w-100 cv-justify-start">
+          <span class="cv-badge" data-variant="neutral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.9-.9L3 21l1.9-5.1A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg></span>
+          <span class="cv-flex cv-col cv-grow cv-min-w-0 cv-text-start"><span class="cv-semibold">2 notes</span><span class="cv-muted cv-truncate">Shipped, tracking number sent</span></span>
+          <span class="cv-badge cv-ms-auto" data-variant="neutral">2</span>
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Discussion bubbles</h2>
+      <div class="cv-flex cv-col cv-gap-3 cv-p-3 cv-rounded cv-bg-faint">
+        <div class="chat-bubble other cv-self-start cv-bg cv-border cv-flex cv-col cv-gap-1 cv-w-75 cv-p-3 cv-rounded cv-break"><div class="chat-bubble-meta cv-muted"><span class="chat-bubble-user cv-semibold">teammate@example.com</span> <span>·</span> <span>Aug 1</span></div><div class="chat-bubble-content">Ordered the monitor, invoice is in the shared drive.</div></div>
+        <div class="chat-bubble own cv-self-end cv-bg-secondary cv-border cv-flex cv-col cv-gap-1 cv-w-75 cv-p-3 cv-rounded cv-break"><div class="chat-bubble-meta"><span class="chat-bubble-user cv-semibold">you@example.com</span> <span>·</span> <span>Aug 2</span></div><div class="chat-bubble-content">Got it — closing the request.</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="cv-upper cv-muted cv-semibold cv-text-sm">Forms, alerts, tabs, accordion</h2>
+      <div class="cv-grid">
+        <form class="cv-card cv-flex cv-col cv-gap-3">
+          <h3 class="cv-m-0">Claverly</h3>
+          <p class="cv-muted cv-mb-0">Sign in to continue</p>
+          <div data-field class="cv-mb-0"><label for="kitEmail">Email</label><input id="kitEmail" type="email" placeholder="you@example.com"><span data-hint>The address your account uses</span></div>
+          <div data-field class="cv-mb-0"><label for="kitPassword">Password</label><input id="kitPassword" type="password" placeholder="••••••••"></div>
+          <label><input type="checkbox" checked> Remember me</label>
+          <p class="cv-mb-0" role="alert" data-variant="danger">Login failed</p>
+          <p class="cv-mb-0" role="alert" data-variant="success">Saved</p>
+          <button class="cv-large cv-w-100" type="submit">Sign in</button>
+        </form>
+        <div class="cv-flex cv-col cv-gap-3">
+          <cv-tabs>
+            <div role="tablist"><button role="tab" aria-selected="true">Sign in</button><button role="tab">Create account</button></div>
+            <div role="tabpanel">Sign in panel</div>
+            <div role="tabpanel">Create account panel</div>
+          </cv-tabs>
+          <details open><summary>Accordion</summary><p>Native details, no JS.</p></details>
+          <div class="cv-hstack">
+            <button type="button" class="cv-outline" id="kitToastBtn">Show toast</button>
+            <button type="button" class="cv-outline" id="kitModalBtn">Open modal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="kitModal" aria-labelledby="kitModalLabel">
+    <header>
+      <div class="cv-flex cv-between cv-items-start cv-gap-3">
+        <div class="cv-min-w-0"><h5 class="cv-m-0" id="kitModalLabel">Discussion</h5><div class="cv-muted cv-truncate">Desk monitor</div></div>
+        <button type="button" class="cv-ghost cv-icon cv-small" data-dialog-close aria-label="Close">×</button>
+      </div>
+    </header>
+    <div class="cv-flex cv-col cv-gap-3 cv-bg-faint">
+      <div class="chat-bubble other cv-self-start cv-bg cv-border cv-flex cv-col cv-gap-1 cv-w-75 cv-p-3 cv-rounded cv-break"><div class="chat-bubble-meta cv-muted"><span class="cv-semibold">teammate@example.com</span> <span>·</span> <span>Aug 1</span></div><div class="chat-bubble-content">Ordered the monitor.</div></div>
+    </div>
+    <footer>
+      <div class="cv-flex cv-items-end cv-gap-3 cv-w-100">
+        <textarea rows="2" placeholder="Write a note… (Enter sends, Shift+Enter adds a line)"></textarea>
+        <button type="button" class="cv-large">Send</button>
+      </div>
+    </footer>
+  </dialog>
+
+  <script type="module" src="js/ui/kit/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+/* Design tokens: mono ink palette, light/dark via data-theme (set by js/ui/theme.js). */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces: --background = bg-body, --faint = bg-body-tertiary, --secondary = bg-body-secondary */
+  --background: light-dark(#ffffff, #000000);
+  --foreground: light-dark(#0a0a0a, #fafafa);
+  --card: light-dark(#ffffff, #141414);
+  --card-foreground: light-dark(#0a0a0a, #fafafa);
+  --faint: light-dark(#fafafa, #0f0f0f);
+  --secondary: light-dark(#f5f5f5, #262626);
+  --secondary-foreground: light-dark(#171717, #fafafa);
+  --muted: light-dark(#f5f5f5, #262626);
+  --muted-foreground: light-dark(#6f6f6f, #a3a3a3);
+  --accent: light-dark(#f5f5f5, #262626);
+
+  /* Main action = btn-dark: ink, inverts in dark theme */
+  --primary: light-dark(#171717, #fafafa);
+  --primary-foreground: light-dark(#fafafa, #171717);
+
+  /* State roles; subtle = quiet chip background (bg-*-subtle) */
+  --danger: light-dark(#c83228, #ff8a76);
+  --danger-foreground: light-dark(#ffffff, #0a0a0a);
+  --success: light-dark(#47804a, #8fd47e);
+  --success-foreground: light-dark(#ffffff, #0a0a0a);
+  --warning: light-dark(#a85000, #ffa14d);
+  --warning-foreground: light-dark(#ffffff, #0a0a0a);
+  --info: light-dark(#2068c9, #7ab3ff);
+  --info-foreground: light-dark(#ffffff, #0a0a0a);
+  --violet: light-dark(#7a4fc9, #b99aff);
+  --violet-foreground: light-dark(#ffffff, #0a0a0a);
+  --slate: light-dark(#4f6b8a, #9db4cf);
+  --slate-foreground: light-dark(#ffffff, #0a0a0a);
+  --violet-subtle: color-mix(in srgb, var(--violet) 14%, var(--background));
+  --slate-subtle: color-mix(in srgb, var(--slate) 14%, var(--background));
+  --danger-subtle: color-mix(in srgb, var(--danger) 14%, var(--background));
+  --success-subtle: color-mix(in srgb, var(--success) 14%, var(--background));
+  --warning-subtle: color-mix(in srgb, var(--warning) 14%, var(--background));
+  --info-subtle: color-mix(in srgb, var(--info) 14%, var(--background));
+
+  --border: light-dark(#e5e5e5, #262626);
+  --input: light-dark(#d4d4d4, #3d3d3d);
+  --ring: light-dark(#737373, #a3a3a3);
+
+  --space-1: 0.25rem;
+  --menu-gap: 10px; /* trigger → popover menu distance; read by js/ui/kit/dropdown.js (px only) */
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Round buttons and fields */
+  --radius-small: 0.5rem;
+  --radius-medium: 0.75rem;
+  --radius-large: 1.25rem;
+  --radius-full: 9999px;
+  --radius-button: var(--radius-full);
+  --radius-field: var(--radius-full);
+
+  /* Height of every chip-like control: filters, row chips, card fields */
+  --chip-h: 2.5rem;
+
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  --text-1: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);
+  --text-2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --text-3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-4: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-5: 1.125rem;
+  --text-6: 1rem;
+  --text-7: 0.875rem;
+  --text-8: 0.75rem;
+  --text-regular: var(--text-6);
+  --leading-normal: 1.5;
+  --tracking-tight: -0.02em;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+
+  /* Layered shadows: hairline ring + lift + ambient; dark collapses to a ring */
+  --shadow-ring: 0 0 0 1px light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+  --shadow-small:
+    var(--shadow-ring),
+    0 1px 2px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0)),
+    0 2px 4px light-dark(rgb(0 0 0 / 0.03), rgb(0 0 0 / 0));
+  --shadow-medium:
+    var(--shadow-ring),
+    0 2px 4px light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.3)),
+    0 6px 12px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.3));
+  --shadow-large:
+    var(--shadow-ring),
+    0 4px 8px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4)),
+    0 16px 32px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5));
+
+  --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --z-dropdown: 50;
+  --z-modal: 200;
+}
+
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }

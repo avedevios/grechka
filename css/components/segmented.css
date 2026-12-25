@@ -1,0 +1,50 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+/* Radio group as joined pill buttons: <div class="cv-segmented"><input type="radio" id=a><label for=a>…</label>…</div>.
+   Replaces btn-group + btn-check. Labels may carry data-tooltip. */
+.cv-segmented {
+  display: inline-flex;
+  align-items: stretch;
+
+  & > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  & > label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.5rem;
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--text-7);
+    font-weight: var(--font-medium);
+    white-space: nowrap;
+    color: var(--foreground);
+    border: 1px solid var(--input);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+
+    & svg { width: 1.2em; height: 1.2em; flex-shrink: 0; }
+    &:hover { background-color: var(--accent); }
+  }
+
+  & > label:not(:first-of-type) { margin-inline-start: -1px; }
+  & > label:first-of-type { border-start-start-radius: var(--radius-button); border-end-start-radius: var(--radius-button); }
+  & > label:last-of-type { border-start-end-radius: var(--radius-button); border-end-end-radius: var(--radius-button); }
+
+  & > label[data-variant="danger"] { --_c: var(--danger); --_fg: var(--danger-foreground); }
+  & > label[data-variant="success"] { --_c: var(--success); --_fg: var(--success-foreground); }
+  & > label[data-variant="warning"] { --_c: var(--warning); --_fg: var(--warning-foreground); }
+  & > label[data-variant="info"] { --_c: var(--info); --_fg: var(--info-foreground); }
+  & > input:checked + label {
+    background-color: var(--_c, var(--primary));
+    color: var(--_fg, var(--primary-foreground));
+    border-color: var(--_c, var(--primary));
+  }
+  & > input:focus-visible + label { outline: 2px solid var(--ring); outline-offset: 2px; position: relative; }
+  &[data-size="large"] > label { min-height: 3rem; padding-block: 0; font-size: var(--text-regular); }
+  &[data-size="small"] > label { min-height: 2rem; padding: var(--space-1) var(--space-4); font-size: var(--text-8); }
+  &[data-fill] { display: flex; & > label { flex: 1; } }
+}

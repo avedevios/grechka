@@ -1,0 +1,66 @@
+/* Based on teff (MIT, thinking.tools) / oat (MIT, Kailash Nadh) @ 2dbb44f. See THIRD_PARTY.md. */
+/* Own the layout: a block box so panels stack and fill the container width
+   regardless of the active tab (no horizontal shift when switching tabs). */
+cv-tabs {
+  display: block;
+}
+
+[role="tablist"] {
+  display: flex;
+  /* Hug the tabs even when cv-tabs is overridden to a flex/grid container,
+     where the default align-items:stretch would otherwise blow it full-width. */
+  width: fit-content;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  max-width: 100%;
+  overflow-x: auto;
+  background-color: var(--muted);
+  border-radius: var(--radius-button);
+}
+
+[role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-4);
+  font-size: var(--text-7);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+  background-color: transparent;
+  color: var(--muted-foreground);
+  box-shadow: none;
+  border: none;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+
+  & svg {
+    display: block;
+    width: 1.15em;
+    height: 1.15em;
+    flex-shrink: 0;
+  }
+
+  &:hover:not([aria-selected="true"]) {
+    color: var(--foreground);
+  }
+
+  &[aria-selected="true"] {
+    background-color: light-dark(var(--background), #3d3d3d);
+    color: var(--foreground);
+    box-shadow:
+      0 1px 2px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.3)),
+      0 0 0 1px light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
+  }
+}
+
+[role="tabpanel"] {
+  padding: var(--space-4) 0;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
